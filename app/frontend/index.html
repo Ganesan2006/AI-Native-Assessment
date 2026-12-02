@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Payment Support &amp; Governance Portal</title>
+  <link rel="stylesheet" href="/frontend/styles/main.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <h1>AI Payment Support &amp; Governance Console</h1>
+        <p class="subtitle">Multi-tenant Qdrant Agentic RAG, FastMCP payment tools, LangGraph orchestration &amp; human-in-the-loop governance</p>
+      </div>
+      <div class="header-actions">
+        <span id="session-badge" class="badge">Not signed in</span>
+        <button id="logout-btn" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <div id="live-status" class="status-banner" role="status" aria-live="polite">
+      Sign in as a Customer or Admin, or register a new Customer account.
+    </div>
+
+    <main id="app-root"></main>
+  </div>
+
+  <dialog id="decision-dialog" aria-labelledby="decision-dialog-title">
+    <h1 id="decision-dialog-title" class="dialog-title">Confirm Action Decision</h1>
+    <p id="decision-dialog-lead"></p>
+    <dl class="kv-grid">
+      <dt>Action ID</dt><dd id="dlg-action-id" class="mono"></dd>
+      <dt>Payment ID</dt><dd id="dlg-payment-id" class="mono"></dd>
+      <dt>Reason</dt><dd id="dlg-reason"></dd>
+      <dt>Payload SHA-256</dt><dd id="dlg-hash" class="mono"></dd>
+    </dl>
+    <div class="field">
+      <label for="dlg-comment">Reviewer Comment (optional)</label>
+      <input id="dlg-comment" name="comment" type="text" maxlength="1000">
+    </div>
+    <form method="dialog" class="row end-row">
+      <button value="cancel" autofocus>Cancel</button>
+      <button id="dlg-confirm-btn" value="confirm" class="primary">Confirm</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/frontend/src/pages/app.js"></script>
+</body>
+</html>
